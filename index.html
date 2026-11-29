@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#087443">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Jarabacoa 360">
 <title>Jarabacoa 360 | Servicios y propiedades</title>
 <style>
 :root{--green:#087443;--deep:#075b35;--ink:#17221d;--muted:#68756e;--line:#e5ebe7;--soft:#f5f8f6;--white:#fff;--shadow:0 10px 30px #183b2810}
@@ -397,6 +403,11 @@ async function openBillingPanel() {
     box.append(card);
   }
   if(!data.length) box.textContent='Todavía no hay anuncios con plan.';
+}
+</script>
+<script>
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(error => console.warn("PWA:", error)));
 }
 </script>
 </body>
