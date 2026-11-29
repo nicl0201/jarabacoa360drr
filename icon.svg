@@ -1,33 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
 <defs>
- <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#8dd8f2"/><stop offset=".48" stop-color="#dff5e8"/><stop offset="1" stop-color="#075b35"/></linearGradient>
- <linearGradient id="mount" x2="0" y2="1"><stop stop-color="#4e9c63"/><stop offset="1" stop-color="#073f2b"/></linearGradient>
- <linearGradient id="river" x2="1" y2="1"><stop stop-color="#8ee9f6"/><stop offset="1" stop-color="#0878bd"/></linearGradient>
- <linearGradient id="green" x2="0" y2="1"><stop stop-color="#a4ed4e"/><stop offset="1" stop-color="#26983e"/></linearGradient>
- <clipPath id="clip"><rect x="12" y="12" width="488" height="488" rx="112"/></clipPath>
- <filter id="shadow"><feGaussianBlur stdDeviation="5"/></filter>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0a6"/><stop offset=".48" stop-color="#d5a83e"/><stop offset="1" stop-color="#8d641e"/></linearGradient>
+ <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".72" stop-color="#f4f4f4"/><stop offset="1" stop-color="#aeb0b2"/></linearGradient>
+ <clipPath id="round"><rect width="512" height="512" rx="104"/></clipPath>
 </defs>
-<g clip-path="url(#clip)">
- <rect width="512" height="512" fill="url(#bg)"/>
- <circle cx="400" cy="110" r="43" fill="#fff3b0" opacity=".9"/>
- <path d="M0 235 78 150l47 45 80-100 84 96 63-56 160 118v259H0Z" fill="#5a9e79"/>
- <path d="m0 265 93-94 61 53 73-91 82 93 70-62 133 98v250H0Z" fill="url(#mount)"/>
- <path d="m0 335 80-60 70 36 72-70 73 55 76-48 141 73v191H0Z" fill="#063f2c"/>
- <g fill="#0a5133">
-  <path d="m18 345 28-84 28 84zM8 369l38-93 38 93zM72 352l25-76 25 76zM108 365l34-92 34 92zM370 354l29-88 29 88zM405 370l39-103 39 103zM450 350l25-76 25 76z"/>
- </g>
- <path d="M0 405q100-44 178 3t164 0q90-39 170 5v99H0Z" fill="#0a4b31"/>
- <path d="M-20 440q110-48 198 0t160 0q90-40 194 2v85H-20Z" fill="url(#river)" opacity=".95"/>
- <path d="M-10 465q92-26 175 0t162 0q90-26 195 0" fill="none" stroke="#e5ffff" stroke-width="10" opacity=".8"/>
- <path d="M-10 487q100-24 180 0t170 0q85-24 180 0" fill="none" stroke="#fff" stroke-width="5" opacity=".75"/>
- <rect x="18" y="18" width="476" height="476" rx="106" fill="none" stroke="#fff" stroke-width="8" opacity=".8"/>
- <rect x="22" y="22" width="468" height="468" rx="102" fill="none" stroke="#48c64c" stroke-width="5"/>
- <g transform="translate(24 176)">
-  <path d="M18 119 114 22l70 68 68-68 100 97" fill="none" stroke="#fff" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="m17 119 97-97 70 68 68-68 100 97" fill="none" stroke="#39b54a" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-  <g fill="#fff"><path d="m3 144 20-48 20 48zM-3 160l26-61 26 61zM-9 177l32-72 32 72z"/><path d="m72 135 23-55 23 55zM65 153l30-67 30 67zM58 173l37-80 37 80z"/></g>
-  <text x="124" y="165" font-family="Arial,Helvetica,sans-serif" font-size="54" font-weight="700" letter-spacing="-2" fill="#fff" stroke="#06482e" stroke-width="2" paint-order="stroke">Jarabacoa</text>
-  <text x="378" y="165" font-family="Arial,Helvetica,sans-serif" font-size="58" font-weight="800" fill="#a4ef29" stroke="#06482e" stroke-width="2" paint-order="stroke">360</text>
-  <path d="M220 183q45 14 95 0t88 0" fill="none" stroke="#11a9e8" stroke-width="10" stroke-linecap="round"/>
- </g>
-</g></svg>
+<g clip-path="url(#round)">
+ <rect width="512" height="512" fill="#050505"/>
+ <ellipse cx="257" cy="215" rx="180" ry="93" transform="rotate(-28 257 215)" fill="none" stroke="url(#gold)" stroke-width="5"/>
+ <path d="M177 78h158v17c-31 3-42 15-42 44v159c0 75-46 123-118 123-59 0-104-35-112-88h61c8 24 26 38 53 38 36 0 57-26 57-69V139c0-27-12-41-57-44z" fill="url(#silver)" transform="translate(28 0) scale(.88 1)"/>
+ <path d="m111 249 81-49 42 28 55-69 51 46 39-24 44 44-77-26-34 24-43-36-45 61-40-25z" fill="#050505"/>
+ <path d="m105 247 87-55 42 29 55-67 55 47 38-22 43 43-78-24-36 23-42-35-45 59-39-24z" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="miter"/>
+ <path d="M88 407h336" stroke="url(#gold)" stroke-width="2"/>
+ <text x="256" y="452" fill="#fff" font-family="Arial,Helvetica,sans-serif" font-size="33" letter-spacing="8" text-anchor="middle">JARABACOA</text>
+ <text x="256" y="489" fill="url(#gold)" font-family="Georgia,serif" font-size="30" letter-spacing="8" text-anchor="middle">360°</text>
+</g>
+</svg>
