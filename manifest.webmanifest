@@ -1,0 +1,21 @@
+{
+  "id": "/",
+  "name": "Jarabacoa 360",
+  "short_name": "Jarabacoa 360",
+  "description": "Tu ventana a todo lo que sucede en Jarabacoa.",
+  "lang": "es-DO",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#ffffff",
+  "theme_color": "#087443",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
