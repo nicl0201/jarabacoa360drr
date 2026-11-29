@@ -1,5 +1,5 @@
-const CACHE_NAME = "jarabacoa360-shell-v4";
-const APP_SHELL = ["/", "/index.html", "/manifest.webmanifest", "/icon.svg?v=4"];
+const CACHE_NAME = "jarabacoa360-shell-v5";
+const APP_SHELL = ["/", "/index.html", "/manifest.webmanifest", "/apple-touch-icon.png?v=5", "/icon.svg?v=5"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
 });
