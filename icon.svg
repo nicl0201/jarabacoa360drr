@@ -1,1 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#087443"/><path d="M70 350 180 190l75 100 55-75 132 135H70Z" fill="#dff5e7"/><path d="m70 350 110-160 75 100 55-75 132 135" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><circle cx="365" cy="135" r="38" fill="#f5c451"/><text x="256" y="430" font-family="Arial,sans-serif" font-size="58" font-weight="800" text-anchor="middle" fill="#fff">360</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="64" fill="#fff"/>
+<g transform="translate(24 120)">
+<path d="M25 180 105 55l72 74 72-74 95 125" fill="none" stroke="#075b35" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 190 42 140l20 32 22-45 32 63M48 190l23-42 20 42M3 190h115" fill="#075b35"/>
+<g fill="#075b35"><path d="M30 140 49 94l19 46zM23 157 49 109l26 48zM16 177 49 126l33 51z"/><path d="M83 142 101 90l18 52zM76 160l25-54 25 54zM68 180l33-65 33 65z"/></g>
+<text x="128" y="168" font-family="Arial,Helvetica,sans-serif" font-size="57" font-weight="700" letter-spacing="-2" fill="#075b35">Jarabacoa</text>
+<text x="395" y="168" font-family="Arial,Helvetica,sans-serif" font-size="60" font-weight="800" fill="#4b9b3d">360</text>
+<path d="M275 185q35 12 72 0t74 0" fill="none" stroke="#2876bd" stroke-width="9" stroke-linecap="round"/>
+</g></svg>
