@@ -1,5 +1,5 @@
 /admin /admin.html 200
 /admin/ /admin.html 200
-/anuncios/:id/foto/:i /.netlify/functions/public-listing?mode=photo&id=:id&i=:i 200
-/anuncios/:id/ /.netlify/functions/public-listing?id=:id 200
-/sitemap-anuncios.xml /.netlify/functions/public-listing?mode=sitemap 200
+/anuncios/:id/foto/:i /.netlify/functions/public-listing/:id/foto/:i 200
+/anuncios/:id/ /.netlify/functions/public-listing/:id 200
+/sitemap-anuncios.xml /.netlify/functions/public-listing/sitemap.xml 200
