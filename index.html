@@ -508,6 +508,34 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
  for(const name of actions){const original=window[name];if(typeof original!=='function')continue;let busy=false;window[name]=async function(...args){if(busy)return;busy=true;const forms=Array.from(document.forms).filter(f=>(f.getAttribute('onsubmit')||'').includes(name+'('));const buttons=forms.flatMap(f=>Array.from(f.querySelectorAll('button:not([type]),button[type="submit"],input[type="submit"]'))).filter(b=>!b.disabled);buttons.forEach(b=>b.disabled=true);try{return await original.apply(this,args)}catch(e){console.error(e);toast('No se pudo completar la operación. Intenta nuevamente.');}finally{buttons.forEach(b=>b.disabled=false);busy=false;}};}
 })();
 </script>
+<script>
+(function j360PublicListingLinks(){
+ const pattern=/^p[a-zA-Z0-9-]{1,100}$/;
+ const target=new URLSearchParams(location.search).get('anuncio');
+ let opened=false;
+ const originalRender=render;
+ render=function(...args){
+  const result=originalRender.apply(this,args);
+  const grid=document.getElementById('listingGrid');
+  if(grid)for(const card of grid.querySelectorAll('article.listing')){
+   const action=Array.from(card.querySelectorAll('a[onclick]')).find(a=>/^showDetails\('/.test(a.getAttribute('onclick')||''));
+   const match=/^showDetails\('([^']+)'\)$/.exec(action?.getAttribute('onclick')||'');
+   const id=match?.[1], item=listings.find(x=>x.id===id);
+   if(!id||!pattern.test(id)||item?.status!=='published')continue;
+   const href='/anuncios/'+encodeURIComponent(id)+'/';
+   action.href=href;
+   action.addEventListener('click',e=>{if(!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey&&e.button===0)e.preventDefault();});
+   const link=document.createElement('a');link.href=href;link.textContent='Ver ficha pública';link.style.cssText='display:block;margin-top:10px;font-size:13px;color:#216747;text-decoration:underline';
+   card.querySelector('.listing-body')?.append(link);
+  }
+  if(!opened&&target&&pattern.test(target)&&listings.some(x=>x.id===target&&x.status==='published')){
+   opened=true;setTimeout(()=>showDetails(target),0);
+  }
+  return result;
+ };
+ render();
+})();
+</script>
 </body>
 <!-- Republicación de la versión de acceso -->
 </html>
