@@ -46,7 +46,7 @@ function page(id,d){
 async function sitemap(){
  const entries=[];
  for(let offset=0;offset<50000;offset+=500){
-  const rows=await read('j360_listing_directory',{status:'eq.published',select:'id,data->>type',order:'id.asc',limit:'500',offset:String(offset)});
+  const rows=await read('j360_listing_directory',{status:'eq.published',select:'id,type:data->>type',order:'id.asc',limit:'500',offset:String(offset)});
   for(const r of rows){if(ID.test(r.id)&&Object.hasOwn(TYPES,r.type))entries.push('<url><loc>'+esc(url(r.id))+'</loc></url>');}
   if(rows.length<500)break;
   if(offset===49500)throw Error('Sitemap limit');
@@ -55,7 +55,13 @@ async function sitemap(){
 }
 exports.handler=async event=>{
  if(!['GET','HEAD'].includes(event.httpMethod))return response(405,'Method not allowed','text/plain',{Allow:'GET, HEAD'});
- const q=event.queryStringParameters||{};
+ const q={...(event.queryStringParameters||{})};
+ const paths=[event.path,event.rawUrl,event.headers?.['x-nf-original-path']].filter(Boolean).map(p=>{try{return new URL(p,SITE).pathname}catch{return ''}});
+ for(const p of paths){
+  if(p==='/sitemap-anuncios.xml'||p==='/.netlify/functions/public-listing/sitemap.xml'){q.mode='sitemap';break;}
+  const m=/^\/(?:anuncios|\.netlify\/functions\/public-listing)\/(p[a-zA-Z0-9-]{1,100})(?:\/foto\/([0-9]))?\/?$/.exec(p);
+  if(m){q.id=m[1];q.mode=m[2]===undefined?'listing':'photo';q.i=m[2];break;}
+ }
  try{
   if(q.mode==='sitemap')return await sitemap();
   const id=q.id;if(!ID.test(id||''))return unavailable();
