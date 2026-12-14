@@ -1,7 +1,7 @@
 /* Jarabacoa 360: GA4, consentimiento básico. Activar solo después de deshabilitar la medición mejorada automática en este flujo. */
 (function () {
   'use strict';
-  const ENABLED = false;
+  const ENABLED = true;
   const ID = 'G-JCLKVZ2BR6';
   const KEY = 'j360_analytics_consent_v1';
   if (!ENABLED || !['jarabacoa360.com','www.jarabacoa360.com'].includes(location.hostname) || /^\/admin(?:[/.]|$)/i.test(location.pathname)) return;
