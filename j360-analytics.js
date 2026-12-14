@@ -8,9 +8,36 @@
   let started = false, allowed = false;
   function preference() { try { return localStorage.getItem(KEY); } catch (_) { return null; } }
   function save(value) { try { localStorage.setItem(KEY,value); } catch (_) {} }
+  const LIVE_KEY = 'j360_live_browser_v1';
+  const LIVE_URL = 'https://zsogwuzzouucjsrathop.supabase.co/rest/v1/rpc/j360_live_ping';
+  const LIVE_PUBLIC_KEY = 'sb_publishable_OKO0kriAwknYmjY_3UF5ig_Gvfrk7z4';
+  let liveToken = null, liveBusy = false, liveLast = 0;
+  function browserToken() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(LIVE_KEY) || 'null');
+      if (saved && typeof saved.id === 'string' && /^[0-9a-f-]{36}$/i.test(saved.id) && saved.expires > Date.now()) liveToken = saved.id;
+      else liveToken = crypto.randomUUID();
+      localStorage.setItem(LIVE_KEY, JSON.stringify({id:liveToken,expires:Date.now()+30*60000}));
+      return liveToken;
+    } catch (_) { try { return liveToken || (liveToken=crypto.randomUUID()); } catch (_) {return null;} }
+  }
+  async function livePing(active = true) {
+    if(active && (!allowed || document.hidden || liveBusy || Date.now()-liveLast<30000)) return;
+    const token = active ? browserToken() : liveToken;
+    if (!token) return;
+    if(active){liveBusy=true;liveLast=Date.now();}
+    try { await fetch(LIVE_URL,{method:'POST',headers:{apikey:LIVE_PUBLIC_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_token:token,p_active:active}),keepalive:true,credentials:'omit',referrerPolicy:'no-referrer'}); }catch(_){}finally{if(active)liveBusy=false;}
+  }
+  function stopLive(){
+    if(!liveToken){try{liveToken=JSON.parse(localStorage.getItem(LIVE_KEY)||'null')?.id||null}catch(_){}}
+    livePing(false);try{localStorage.removeItem(LIVE_KEY)}catch(_){}liveToken=null;liveLast=0;
+  }
+  setInterval(()=>livePing(),40000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)livePing()});
+  window.addEventListener('storage',e=>{if(e.key===KEY){if(e.newValue==='yes'){if(!started)begin();else{allowed=true;window['ga-disable-'+ID]=false;livePing();}}else{allowed=false;window['ga-disable-'+ID]=true;stopLive();}}});
   function begin() {
     if (started) return;
-    started = true; allowed = true;
+    started = true; allowed = true; livePing();
     window['ga-disable-'+ID] = false;
     window.dataLayer = window.dataLayer || [];
     window.gtag = window.gtag || function(){ window.dataLayer.push(arguments); };
@@ -30,15 +57,15 @@
   }
   function choose(value) {
     save(value);
-    if(value==='yes') { if(started){allowed=true;window['ga-disable-'+ID]=false;window.gtag('consent','update',{analytics_storage:'granted'});} else begin(); }
-    else { allowed=false; window['ga-disable-'+ID]=true; if(started) window.gtag('consent','update',{analytics_storage:'denied'}); }
+    if(value==='yes') { if(started){allowed=true;livePing();window['ga-disable-'+ID]=false;window.gtag('consent','update',{analytics_storage:'granted'});} else begin(); }
+    else { allowed=false; stopLive(); window['ga-disable-'+ID]=true; if(started) window.gtag('consent','update',{analytics_storage:'denied'}); }
     document.getElementById('j360AnalyticsNotice')?.remove();
   }
   function notice() {
     if(document.getElementById('j360AnalyticsNotice')) return;
     const b=document.createElement('section'); b.id='j360AnalyticsNotice'; b.setAttribute('aria-label','Preferencias de estadísticas');
     b.style.cssText='position:fixed;bottom:12px;left:12px;right:12px;max-width:460px;z-index:1000;margin:auto;padding:15px;background:white;color:#17221d;border:1px solid #dce5df;border-radius:12px;box-shadow:0 6px 24px #0003;font:14px system-ui,sans-serif';
-    const p=document.createElement('p');p.textContent='Usamos Google Analytics para entender las visitas y mejorar Jarabacoa 360. Las estadísticas son opcionales. Puedes cambiar tu elección cuando quieras.';p.style.margin='0 0 10px';b.append(p);
+    const p=document.createElement('p');p.textContent='Usamos Google Analytics y un contador temporal de navegadores activos para entender las visitas y mejorar Jarabacoa 360. Las estadísticas son opcionales. Puedes cambiar tu elección cuando quieras.';p.style.margin='0 0 10px';b.append(p);
     for(const [label,value] of [['Aceptar estadísticas','yes'],['Rechazar','no']]) {const btn=document.createElement('button');btn.type='button';btn.textContent=label;btn.style.cssText='padding:9px 12px;margin:3px;border:1px solid #087443;border-radius:7px;background:'+(value==='yes'?'#087443;color:white':'white;color:#087443');btn.onclick=()=>choose(value);b.append(btn);}
     document.body.append(b);
   }

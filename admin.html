@@ -40,7 +40,7 @@
 <main class="main">
 <header class="topbar"><div class="crumb">Jarabacoa 360 / <b id="crumb">Resumen general</b></div><div class="top-actions"><a class="btn light" href="/" style="text-decoration:none">Ver sitio ↗</a><div class="user-pill"><span class="avatar">A</span><span id="adminEmail">Administrador</span></div><button class="btn light" id="logoutBtn">Salir</button></div></header>
 <div class="content">
-<section id="view-overview">
+<section id="view-overview"><div class="stat" style="margin-bottom:18px"><div class="stat-top"><span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#18964c;margin-right:7px"></span>Visitantes activos ahora</span></div><strong id="liveOverview" aria-live="polite">—</strong><small>Navegadores con estadísticas aceptadas, activos en los últimos 2 minutos.</small><div class="muted" style="font-size:12px;margin-top:8px" id="liveOverviewStatus">Consultando…</div></div>
 <div class="page-head"><div><div class="eyebrow">CENTRO DE CONTROL</div><h1>Resumen general</h1><p>Vista rápida de la actividad de Jarabacoa 360.</p></div><button class="btn primary" id="refreshBtn">↻ Actualizar datos</button></div>
 <div class="notice">Este panel es independiente de la página pública. Tus publicaciones, categorías y verificaciones actuales se conservan; esta nueva interfaz las administra desde el mismo proyecto de Supabase.</div>
 <div class="cards">
@@ -72,7 +72,7 @@
 <div class="page-head"><div><div class="eyebrow">ORGANIZACIÓN</div><h1>Categorías y profesiones</h1><p>Consulta y agrega categorías sin alterar las existentes.</p></div><button class="btn primary" id="addCategoryBtn">+ Agregar servicio</button></div>
 <div class="grid-two" id="categoryGroups"></div>
 </section>
-<section id="view-analytics" class="hidden">
+<section id="view-analytics" class="hidden"><div class="stat" style="margin-bottom:18px"><div class="stat-top"><span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#18964c;margin-right:7px"></span>Visitantes activos ahora</span></div><strong id="liveAnalytics" aria-live="polite">—</strong><small>Estimación de navegadores activos, no personas identificadas. Actualización automática cada 20 segundos.</small><div class="muted" style="font-size:12px;margin-top:8px" id="liveAnalyticsStatus">Consultando…</div></div>
 <div class="page-head"><div><div class="eyebrow">RENDIMIENTO</div><h1>Estadísticas</h1><p>Tráfico de Google Analytics, búsquedas y actividad de la plataforma.</p></div></div>
 <div class="panel" style="margin-bottom:18px"><div class="panel-head"><div><h2>Tráfico y visitas</h2><p id="trafficUpdated" aria-live="polite">Consulta privada de estadísticas guardadas.</p></div></div><div class="tools" style="flex-wrap:wrap"><button type="button" class="btn primary" id="trafficRefresh">↻ Recargar estadísticas</button><a class="btn light" href="https://analytics.google.com/analytics/web/#/p569643250/reports/intelligenthome" target="_blank" rel="noopener noreferrer" style="text-decoration:none">Google Analytics ↗</a><a class="btn light" href="https://search.google.com/search-console?resource_id=https%3A%2F%2Fjarabacoa360.com%2F" target="_blank" rel="noopener noreferrer" style="text-decoration:none">Search Console ↗</a></div><p class="muted" id="trafficPeriod">—</p><p class="muted">Datos guardados de Google, no una consulta en vivo. Recargar vuelve a leer la última copia disponible. Las visitas anteriores a la instalación no se recuperan y solo se contabilizan las mediciones que llegan a GA4.</p></div>
 <div class="cards">
@@ -171,6 +171,22 @@ trafficRows('gaEvents',ev,x=>[x.eventName??x.event??x.key??x.dimensionValue,fmtT
 }
 async function loadTraffic(){if(!isAdmin)return;const serial=++trafficRequest;const uid=session?.user?.id;$('trafficRefresh').disabled=true;stat('trafficUpdated','Cargando última copia de estadísticas…');try{await checkAdmin();const r=await db.from('j360_analytics_snapshot').select('payload,updated_at').eq('id','current').maybeSingle();if(!isAdmin||session?.user?.id!==uid||serial!==trafficRequest)return;if(r.error)throw r.error;if(!r.data){trafficClear();stat('trafficUpdated','No hay una copia disponible. Consulta Google Analytics directamente.');return}drawTraffic(r.data)}catch(e){if(serial===trafficRequest&&isAdmin){trafficClear();stat('trafficUpdated','No se pudieron cargar las estadísticas guardadas. Consulta Google Analytics directamente.')}}finally{if(serial===trafficRequest)$('trafficRefresh').disabled=false}}
 $('trafficRefresh').addEventListener('click',loadTraffic);
+
+let liveCountBusy=false,liveCountEpoch=0;
+const liveStatIds=['liveOverview','liveAnalytics'];
+function clearLiveCount(){liveCountEpoch++;liveCountBusy=false;for(const id of liveStatIds){stat(id,'—');stat(id+'Status','Consulta privada');}}
+async function refreshLiveCount(){
+ if(!isAdmin||!session||document.hidden||!['overview','analytics'].includes(currentView)||liveCountBusy)return;
+ const epoch=liveCountEpoch,uid=session.user.id;liveCountBusy=true;
+ try{const r=await db.rpc('j360_live_count');if(epoch!==liveCountEpoch||!isAdmin||session?.user?.id!==uid)return;if(r.error||r.data===null||!Number.isFinite(Number(r.data)))throw Error('No disponible');for(const id of liveStatIds){stat(id,Number(r.data).toLocaleString('es-DO'));stat(id+'Status','Actualizado '+new Date().toLocaleTimeString('es-DO',{timeZone:'America/Santo_Domingo'}));}}
+ catch(e){if(epoch===liveCountEpoch&&isAdmin){for(const id of liveStatIds){stat(id,'—');stat(id+'Status','No se pudo consultar. Se reintentará automáticamente.');}}}
+ finally{if(epoch===liveCountEpoch)liveCountBusy=false;}
+}
+const oldLiveGo=go;go=function(view){const r=oldLiveGo(view);refreshLiveCount();return r;};
+const oldLiveApp=showApp;showApp=function(){const r=oldLiveApp();refreshLiveCount();return r;};
+const oldLiveLogin=showLogin;showLogin=function(){clearLiveCount();return oldLiveLogin();};
+setInterval(refreshLiveCount,20000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshLiveCount()});
 
 init();
 </script></body></html>
