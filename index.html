@@ -137,6 +137,16 @@ header{height:76px;background:#fff;border-bottom:1px solid #edf0ee;position:stic
 .restaurant-intro{padding:16px 18px;background:linear-gradient(135deg,#edf6ef,#f9fbf8);border:1px solid #dce9df;border-radius:15px;margin-bottom:16px}.restaurant-intro h3{font-size:23px;line-height:1.2;margin:7px 0}.restaurant-intro p{font-size:13px;line-height:1.5;color:#637168;margin:0}
 #listingForm.is-restaurant>.stay-form-section{border:1px solid #e3ebe5;border-radius:16px;padding:16px;margin:14px 0;background:#fff}#listingForm.is-restaurant>.stay-form-section>.stay-form-section-head{display:flex}#listingForm.is-restaurant .stay-photo-upload{background:#f5f9f6}#listingForm.is-restaurant .stay-photo-upload input[type=file]{position:static;width:100%;height:auto;opacity:1;pointer-events:auto;margin:10px 0;font-size:13px}#listingForm.is-restaurant #stayFields,#listingForm.is-restaurant #j360GeneralPrice{display:none}#listingForm.is-restaurant input,#listingForm.is-restaurant select,#listingForm.is-restaurant textarea{min-height:44px}#listingForm.is-restaurant input[type=file]::file-selector-button{background:#087443;color:white;border:0;border-radius:7px;padding:9px 12px;font-weight:700}
 .restaurant-step{display:flex;align-items:center;gap:11px;margin-bottom:14px}.restaurant-step>span{display:grid;place-items:center;width:30px;height:30px;background:#eaf4ed;color:#087443;border-radius:50%;font-weight:800;font-size:12px}.restaurant-step strong,.restaurant-step small{display:block}.restaurant-step small{color:#68756e;font-size:12px}.restaurant-menu-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:#68756e}.restaurant-menu-top b{white-space:nowrap;color:#087443}.restaurant-empty{border:1px dashed #c6d8ca;padding:18px;border-radius:12px;text-align:center;font-size:13px;color:#68756e}.restaurant-dish{padding:14px;margin:12px 0;border:1px solid #e1e9e3;background:#f8faf8;border-radius:14px}.restaurant-dish h4{margin:0 0 10px;color:#075b35}.restaurant-dish>label{display:block;font-size:12px;font-weight:750;margin:10px 0 5px}.restaurant-dish>select,.restaurant-dish input{max-width:100%}.restaurant-file{width:100%}.restaurant-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.restaurant-actions button:last-child{color:#9c3434}.restaurant-add{width:100%;margin:6px 0 12px;min-height:46px}#listingForm [hidden],#j360PublishRestaurant[hidden],#listingForm:not(.is-stay) #stayFields,#listingForm.is-restaurant #stayFields,#listingForm.is-restaurant #j360GeneralPrice{display:none!important}
+
+/* Ajuste del encabezado: el menú no debe ampliar el ancho de la página. */
+@media(min-width:761px){
+ header>.head{min-width:0;gap:16px}
+ header .nav{flex:1 1 0;min-width:0;max-width:100%;overflow-x:auto;overflow-y:hidden;justify-content:flex-start;scrollbar-width:thin;padding:8px 0}
+ header .nav>a,header .nav>button{flex:0 0 auto}
+ header .account{flex:0 0 auto}
+ header .brand-logo{width:clamp(145px,16vw,225px)}
+}
+@media(max-width:760px){header .nav.open{max-height:calc(100dvh - 80px);overflow-y:auto;overscroll-behavior:contain}header>.head{min-width:0}}
 </style>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script defer src="/j360-analytics.js"></script>
 </head>
