@@ -59,7 +59,10 @@ function page(id,d){
  const canonical=url(id), images=photos(d).map((v,i)=>photoUrl(id,v,i));
  const cover=images[0]||SITE+'/assets/perf/hero-v1.webp';
  const stay=['villas_renta','casas_renta','apartamentos_renta'].includes(d.type);
- const price=stay&&Number(d.nightlyPrice)>0?new Intl.NumberFormat('es-DO',{style:'currency',currency:d.currency==='USD'?'USD':'DOP'}).format(Number(d.nightlyPrice))+' / noche':str(d.price)||'Precio a consultar';
+ const rawPrice=str(d.price).trim();
+ const priceAmount=/^\d[\d,]*(?:\.\d+)?$/.test(rawPrice)?Number(rawPrice.replace(/,/g,'')):null;
+ const generalPrice=priceAmount!==null&&Number.isFinite(priceAmount)?new Intl.NumberFormat('es-DO',{style:'currency',currency:d.currency==='USD'?'USD':'DOP'}).format(priceAmount):rawPrice;
+ const price=stay&&Number(d.nightlyPrice)>0?new Intl.NumberFormat('es-DO',{style:'currency',currency:d.currency==='USD'?'USD':'DOP'}).format(Number(d.nightlyPrice))+' / noche':generalPrice||'Precio a consultar';
  const features=stay?[[d.capacity,'huéspedes'],[d.bedrooms,'habitaciones'],[d.beds,'camas'],[d.baths,'baños']].filter(([n])=>Number.isFinite(Number(n))&&Number(n)>0).map(([n,label])=>'<span>'+esc(Number(n))+' '+label+'</span>').join(''):'';
  const schema={'@context':'https://schema.org','@type':'WebPage',name:title,description:summary,url:canonical,inLanguage:'es-DO',isPartOf:{'@type':'WebSite',name:'Jarabacoa 360',url:SITE+'/'}};
  if(images.length)schema.image=images;
